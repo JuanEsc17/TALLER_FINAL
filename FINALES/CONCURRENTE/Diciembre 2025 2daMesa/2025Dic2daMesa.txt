@@ -1,0 +1,131 @@
+programa final
+procesos
+  proceso depositarFlores
+  variables
+    av:numero
+    ca:numero
+  comenzar
+    av:=PosAv
+    ca:=PosCa
+    mientras HayFlorEnLaBolsa
+      BloquearEsquina(1,6)
+      Pos(1,6)
+      depositarFlor
+      Pos(av,ca)
+      LiberarEsquina(1,6)
+  fin
+  proceso depositarPapeles
+  variables
+    av:numero
+    ca:numero
+  comenzar
+    av:=PosAv
+    ca:=PosCa
+    mientras HayPapelEnLaBolsa
+      BloquearEsquina(1,6)
+      Pos(1,6)
+      depositarPapel
+      Pos(av,ca)
+      LiberarEsquina(1,6)
+  fin
+  proceso recorrerFlores
+  comenzar
+    derecha
+    mover
+    repetir 18
+      si HayFlorEnLaEsquina
+        tomarFlor
+      mover
+  fin
+  proceso recorrerPapeles
+  comenzar
+    repetir 2
+      derecha
+    repetir 18
+      si HayPapelEnLaEsquina
+        tomarPapel
+      mover
+  fin
+areas
+  area1: AreaP(1,1,20,1)
+  area2: AreaP(1,2,20,2)
+  area3: AreaP(1,3,20,3)
+  area4: AreaP(1,4,20,4)
+  areaF: AreaP(1,5,1,5)
+  areaFlores: AreaPC(1,6,1,6)
+robots
+  robot tipo1
+  variables
+    id:numero
+    sigo, listo:boolean
+  comenzar
+    id:=PosCa
+    recorrerFlores
+    depositarFlores
+    EnviarMensaje(id,rF)
+    RecibirMensaje(sigo, rF)
+    RecibirMensaje(listo, rF)
+    si sigo = V
+      recorrerPapeles
+      depositarPapeles
+      EnviarMensaje(id, rF)
+  fin
+  robot tipoFiscal
+  variables
+    id: numero
+    listo: boolean
+  comenzar
+    repetir 2
+      RecibirMensaje(id, *)
+      si id = 1
+        EnviarMensaje(V, r1)
+      sino
+        si id = 2
+          EnviarMensaje(V, r2)
+        sino
+          si id = 3
+            EnviarMensaje(V, r3)
+          sino
+            EnviarMensaje(V, r4)
+    repetir 2
+      RecibirMensaje(id, *)
+      si id = 1
+        EnviarMensaje(F,r1)
+      sino 
+        si id = 2
+          EnviarMensaje(F, r2)
+        sino 
+          si id = 3
+            EnviarMensaje(F, r3)
+          sino
+            EnviarMensaje(F,r4)
+    EnviarMensaje(V, r1)
+    EnviarMensaje(V, r2)
+    EnviarMensaje(V, r3)
+    EnviarMensaje(V, r4)
+    RecibirMensaje(id,*)
+    Informar(id)
+    RecibirMensaje(id, *)
+  fin
+variables
+  r1: tipo1
+  r2: tipo1
+  r3: tipo1
+  r4: tipo1
+  rF: tipoFiscal
+comenzar
+  AsignarArea(r1, area1)
+  AsignarArea(r1, areaFlores)
+  AsignarArea(r2, area2)
+  AsignarArea(r2, areaFlores)
+  AsignarArea(r3, area3)
+  AsignarArea(r3, areaFlores)
+  AsignarArea(r4, area4)
+  AsignarArea(r4, areaFlores)
+  AsignarArea(rF, areaF)
+  Iniciar(r1,1,1)
+  Iniciar(r2,1,2)
+  Iniciar(r3,1,3)
+  Iniciar(r4,1,4)
+  Iniciar(rF,1,5)
+fin
