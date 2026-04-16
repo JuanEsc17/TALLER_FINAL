@@ -1,0 +1,119 @@
+programa final
+procesos
+  proceso abajo
+  comenzar
+    repetir 2
+      derecha
+  fin
+  proceso recorrerV
+  comenzar
+    repetir 8
+      mover
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+  fin
+  proceso recorrerH
+  comenzar
+    repetir 9
+      mover
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+  fin
+  proceso recolectarFlores
+  comenzar
+    mientras HayFlorEnLaEsquina
+      tomarFlor
+  fin
+  proceso depositarFlores
+  comenzar
+    mientras HayFlorEnLaBolsa
+      depositarFlor
+  fin
+  proceso depositarComun
+  variables
+    av,ca:numero
+  comenzar
+    av:=PosAv
+    ca:=PosCa
+    mientras HayFlorEnLaBolsa
+      BloquearEsquina(20,20)
+      Pos(20,20)
+      depositarFlor
+      Pos(av,ca)
+      LiberarEsquina(20,20)
+  fin
+areas
+  areaHV: AreaP(22,20,31,20)
+  areaHA: AreaP(9,20,18,20)
+  areaV: AreaPC(21,20,21,20)
+  areaVV: AreaP(21,21,21,29)
+  areaVA: AreaP(19,21,19,29)
+  areaA: AreaPC(19,20,19,20)
+  areaC: AreaC(20,20,20,20)
+robots
+  robot verticalAzul
+  comenzar
+    abajo
+    recorrerV
+    mover
+    depositarFlores
+    abajo
+    mover
+    EnviarMensaje(V, hAzul)
+  fin
+  robot verticalVerde
+  comenzar
+    abajo
+    recorrerV
+    mover
+    depositarFlores
+    abajo
+    mover
+    EnviarMensaje(V, hVerde)
+  fin
+  robot horizontalAzul
+  variables
+    voy:boolean
+  comenzar
+    derecha
+    recorrerH
+    RecibirMensaje(voy, vAzul)
+    mover
+    recolectarFlores
+    depositarComun
+  fin
+  robot horizontalVerde
+  variables
+    voy:boolean
+  comenzar
+    abajo
+    derecha
+    recorrerH
+    RecibirMensaje(voy, vVerde)
+    mover
+    recolectarFlores
+    depositarComun
+  fin
+variables
+  vAzul: verticalAzul
+  vVerde: verticalVerde
+  hAzul: horizontalAzul
+  hVerde: horizontalVerde
+comenzar
+  AsignarArea(vAzul,areaVA)
+  AsignarArea(vVerde,areaVV)
+  AsignarArea(hAzul,areaHA)
+  AsignarArea(hVerde,areaHV)
+  AsignarArea(hVerde,areaV)
+  AsignarArea(hAzul,areaA)
+  AsignarArea(vVerde,areaV)
+  AsignarArea(vAzul,areaA)
+  AsignarArea(vAzul,areaC)
+  AsignarArea(vVerde,areaC)
+  AsignarArea(hAzul,areaC)
+  AsignarArea(hVerde,areaC)
+  Iniciar(vAzul,19,29)
+  Iniciar(hAzul,9,20)
+  Iniciar(vVerde,21,29)
+  Iniciar(hVerde,31,20)
+fin

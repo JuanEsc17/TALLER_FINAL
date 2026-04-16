@@ -1,0 +1,103 @@
+programa final
+procesos
+  proceso juntar
+  variables
+    hay:boolean
+    av,ca:numero
+  comenzar
+    hay:= V
+    av:=PosAv
+    ca:=PosCa
+    mientras hay = V
+      BloquearEsquina(30,30)
+      Pos(30,30)
+      si HayFlorEnLaEsquina | HayPapelEnLaEsquina
+        si HayFlorEnLaEsquina
+          tomarFlor
+        sino
+          tomarPapel
+      sino
+        hay:=F
+      Pos(av,ca)
+      LiberarEsquina(30,30)
+  fin
+  
+areas
+  areaJunt: AreaPC(30,30,30,30)
+  area1: AreaP(2,2,2,2)
+  area2: AreaP(3,3,3,3)
+  area3: AreaP(4,4,4,4)
+  area4: AreaP(5,5,5,5)
+  areaJefe: AreaP(1,1,1,1)
+  areaDep: AreaPC(40,40,40,40)
+robots
+  robot juntador
+  variables
+    id:numero
+    voy:boolean
+  comenzar
+    id:=PosAv
+    juntar
+    EnviarMensaje(id,rJ)
+    RecibirMensaje(voy,rJ)
+    si voy = V
+      Pos(40,40)
+      mientras HayPapelEnLaBolsa
+        depositarPapel
+      mientras HayFlorEnLaBolsa
+        depositarFlor
+  fin
+  robot jefe
+  variables
+    tercero,id:numero
+  comenzar
+    repetir 2
+      RecibirMensaje(id,*)
+    RecibirMensaje(tercero,*)
+    RecibirMensaje(id,*)
+    si tercero = 1
+      EnviarMensaje(V,r1)
+      EnviarMensaje(F,r2)
+      EnviarMensaje(F,r3)
+      EnviarMensaje(F,r4)
+    sino
+      si tercero = 2
+        EnviarMensaje(F,r1)
+        EnviarMensaje(V,r2)
+        EnviarMensaje(F,r3)
+        EnviarMensaje(F,r4)
+      sino
+        si tercero = 3
+          EnviarMensaje(F,r1)
+          EnviarMensaje(F,r2)
+          EnviarMensaje(V,r3)
+          EnviarMensaje(F,r3)
+        sino
+          EnviarMensaje(F,r1)
+          EnviarMensaje(F,r2)
+          EnviarMensaje(F,r3)
+          EnviarMensaje(V,r4)
+  fin
+variables
+  r1,r2,r3,r4:juntador
+  rJ:jefe
+comenzar
+  AsignarArea(r1,area1)
+  AsignarArea(r1,areaDep)
+  AsignarArea(r1,areaJunt)
+  AsignarArea(r2,area2)
+  AsignarArea(r2,areaDep)
+  AsignarArea(r2,areaJunt)
+  AsignarArea(r3,area3)
+  AsignarArea(r3,areaDep)
+  AsignarArea(r3,areaJunt)
+  AsignarArea(r4,area4)
+  AsignarArea(r4,areaDep)
+  AsignarArea(r4,areaJunt)
+  AsignarArea(rJ, areaJefe)
+  Iniciar(r1,2,2)
+  Iniciar(r2,3,3)
+  Iniciar(r3,4,4)
+  Iniciar(r4,5,5)
+  Iniciar(rJ,1,1)  
+fin
