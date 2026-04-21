@@ -9,7 +9,7 @@ package javaapplication10;
  *
  * @author Juan Escudero
  */
-public class JavaApplication10 {
+public class Final {
 
     /**
      * @param args the command line arguments

@@ -1,0 +1,154 @@
+programa final
+procesos
+  proceso depositarFlores
+  variables
+    av,ca:numero
+  comenzar
+    repetir 5
+      Random(av,11,15)
+      Random(ca,11,15)
+      BloquearEsquina(av,ca)
+      Pos(av,ca)
+      depositarFlor
+      Pos(2,2)
+      LiberarEsquina(av,ca)
+  fin
+  proceso depositarPapeles
+  variables
+    av,ca:numero
+  comenzar
+    repetir 5
+      Random(av,21,25)
+      Random(ca,11,15)
+      BloquearEsquina(av,ca)
+      Pos(av,ca)
+      depositarPapel
+      Pos(3,3)
+      LiberarEsquina(av,ca)
+  fin
+  proceso juntarFlores
+  comenzar
+    repetir 5
+      BloquearEsquina(18,13)
+      Pos(18,13)
+      tomarFlor
+      Pos(2,2)
+      LiberarEsquina(18,13)
+  fin
+  proceso juntarPapeles
+  comenzar
+    repetir 5
+      BloquearEsquina(18,13)
+      Pos(18,13)
+      tomarPapel
+      Pos(3,3)
+      LiberarEsquina(18,13)
+  fin
+  proceso buscarFlor
+  variables
+    laJunte:boolean
+    av,ca:numero
+  comenzar
+    laJunte:= F
+    mientras laJunte = F
+      Random(av, 11,15)
+      Random(ca, 11,15)
+      BloquearEsquina(av,ca)
+      Pos(av,ca)
+      si HayFlorEnLaEsquina
+        laJunte:= V
+        tomarFlor
+      Pos(3, 3)
+      LiberarEsquina(av,ca)
+    BloquearEsquina(18,13)
+    Pos(18,13)
+    depositarFlor
+    Pos(av,ca)
+    LiberarEsquina(18,13)
+  fin
+  proceso buscarPapel
+  variables
+    laJunte:boolean
+    av,ca:numero
+  comenzar
+    laJunte:= F
+    mientras laJunte = F
+      Random(av,21,25)
+      Random(ca,11,15)
+      BloquearEsquina(av,ca)
+      Pos(av,ca)
+      si HayPapelEnLaEsquina
+        tomarPapel
+        laJunte:= V
+      Pos(2,2)
+      LiberarEsquina(av,ca)
+    BloquearEsquina(18,13)
+    Pos(18,13)
+    depositarPapel
+    Pos(av,ca)
+    LiberarEsquina(18,13)
+  fin
+areas
+  cuadA: AreaPC(11,11,15,15)
+  cuadB: AreaPC(21,11,25,15)
+  fuente: AreaPC(18,13,18,13)
+  areaF: AreaP(1,1,1,1)
+  areaA: AreaP(2,2,2,2)
+  areaP: AreaP(3,3,3,3)
+robots
+  robot florero
+  variables
+    id:numero
+    voy:boolean
+  comenzar
+    id:= 1
+    juntarFlores
+    depositarFlores
+    EnviarMensaje(V, rF)
+    RecibirMensaje(voy, rF)
+    buscarPapel
+    EnviarMensaje(id, rF)
+  fin
+  robot papelero
+  variables
+    id:numero
+    voy:boolean
+  comenzar
+    id:= 2
+    juntarPapeles
+    depositarPapeles
+    EnviarMensaje(V, rF)
+    RecibirMensaje(voy, rF)
+    buscarFlor
+    EnviarMensaje(id, rF)
+  fin
+  robot fiscalizador
+  variables
+    pri, id:numero
+  comenzar
+    repetir 2
+      RecibirMensaje(id, *)
+    EnviarMensaje(V, rFlor)
+    EnviarMensaje(V, rPapel)
+    RecibirMensaje(pri, *)
+    RecibirMensaje(id, *)
+    Informar(pri) { equipo flor = 1, equipo papel = 2} 
+  fin
+variables
+  rPapel: papelero
+  rFlor: florero
+  rF: fiscalizador
+comenzar
+  AsignarArea(rFlor,cuadA)
+  AsignarArea(rFlor,cuadB)
+  AsignarArea(rFlor,fuente)
+  AsignarArea(rFlor,areaA)
+  AsignarArea(rPapel,cuadA)
+  AsignarArea(rPapel,cuadB)
+  AsignarArea(rPapel,fuente)
+  AsignarArea(rPapel,areaP)
+  AsignarArea(rF,areaF)
+  Iniciar(rFlor,2,2)
+  Iniciar(rPapel,3,3)
+  Iniciar(rF,1,1)
+fin

@@ -1,0 +1,103 @@
+programa final
+procesos
+  proceso recorrerAvenida
+  comenzar
+    mover
+    repetir 2
+      mientras HayFlorEnLaEsquina
+        tomarFlor
+      mover
+    mientras HayFlorEnLaEsquina
+      tomarFlor
+  fin
+  proceso recorrerCalle
+  comenzar
+    derecha
+    repetir 2
+      mientras HayPapelEnLaEsquina
+        tomarPapel
+      mover
+    mientras HayPapelEnLaEsquina
+      tomarPapel
+  fin
+  proceso depositar(E id:numero)
+  comenzar
+    mientras HayFlorEnLaBolsa
+      BloquearEsquina(10,10)
+      Pos(10,10)
+      depositarFlor
+      Pos(5, id)
+      LiberarEsquina(10,10)
+    mientras HayPapelEnLaBolsa
+      BloquearEsquina(10,10)
+      Pos(10,10)
+      depositarPapel
+      Pos(5, id)
+      LiberarEsquina(10,10)
+  fin
+areas
+  etapa3: AreaPC(10,10,10,10)
+  etapa1y2: AreaPC(5,5,7,7)
+  areaR1: AreaP(5,4,5,4)
+  areaR2: AreaP(6,4,6,4)
+  areaR3: AreaP(7,4,7,4)
+  areaF: AreaP(1,1,1,1)
+robots
+  robot juntador
+  variables
+    id:numero
+    voy: boolean
+  comenzar
+    id:= PosAv
+    recorrerAvenida
+    EnviarMensaje(id, rF)
+    RecibirMensaje(voy, rF)
+    Pos(5, id)
+    recorrerCalle
+    EnviarMensaje(id, rF)
+    RecibirMensaje(voy, rF)
+    depositar(id)
+    EnviarMensaje(id,rF)
+  fin
+  robot fiscalizador
+  variables
+    primero, id:numero
+  comenzar
+    RecibirMensaje(primero, *)
+    repetir 2 { podria modularizar la comunicacion del fiscalizador pero en mi casa daba errores }
+      RecibirMensaje(id, *)
+    Informar(primero)
+    EnviarMensaje(V, r1)
+    EnviarMensaje(V, r2)
+    EnviarMensaje(V, r3)
+    RecibirMensaje(primero, *)
+    repetir 2
+      RecibirMensaje(id, *)
+    Informar(primero)
+    EnviarMensaje(V, r1)
+    EnviarMensaje(V, r2)
+    EnviarMensaje(V, r3)
+    RecibirMensaje(primero, *)
+    repetir 2
+      RecibirMensaje(id, *)
+    Informar(primero) 
+  fin
+variables
+  r1,r2,r3: juntador
+  rF: fiscalizador
+comenzar
+  AsignarArea(r1, areaR1)
+  AsignarArea(r1, etapa1y2)
+  AsignarArea(r1, etapa3)
+  AsignarArea(r2, areaR2)
+  AsignarArea(r2, etapa1y2)
+  AsignarArea(r2, etapa3)
+  AsignarArea(r3, areaR3)
+  AsignarArea(r3, etapa1y2)
+  AsignarArea(r3, etapa3)
+  AsignarArea(rF, areaF)
+  Iniciar(r1, 5, 4)
+  Iniciar(r2, 6, 4)
+  Iniciar(r3, 7,4)
+  Iniciar(rF, 1,1)
+fin
